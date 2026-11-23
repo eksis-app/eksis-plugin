@@ -175,6 +175,9 @@ idea stays on the board until the user removes it.
 `list_comments` reads comments on published posts, `get_comment` reads one with
 its thread, and `reply_to_comment` answers one. A reply is public and immediate.
 Draft it, show it to the user, then send.
+On YouTube and Instagram, answering a comment inside a thread starts the reply
+with `@username` of its author, so leave that out of the draft. `reply.text` in
+the result is exactly what was posted.
 
 To find comments that still need an answer, list them with `status: open`; a
 reply through eksis or one written in the platform app marks a comment done.
