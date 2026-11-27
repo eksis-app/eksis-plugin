@@ -260,8 +260,8 @@ Sending an approved reply cannot be taken back.
 
 ## Analytics
 
-On paid plans, `get_analytics` reads a period: the last `days` days, or `from`
-and `to` as calendar dates. It reports totals against the period before,
+On every plan, Free included, `get_analytics` reads a period: the last `days`
+days, or `from` and `to` as calendar dates. It reports totals against the period before,
 numbers per channel and per post type (Reels against carousels, for example),
 follower change, Instagram audience insights, automation runs, the best posting
 hours, and the top posts with views, watch time, follows, and link clicks where
