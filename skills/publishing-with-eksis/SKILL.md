@@ -43,11 +43,12 @@ and say so rather than quietly truncating the user's words.
 ## Per-platform settings
 
 Each target takes a `settings` object for the options only one network has. Some
-are required: a YouTube video needs a `title` and an answer to `madeForKids`, a
-TikTok post needs a `privacy` level, and a Pinterest pin needs a `boardId`. Get
-the board ids from `list_pinterest_boards`, and the privacy levels and
-interaction switches the creator allows from `get_tiktok_creator_info`. Let the
-user pick the TikTok privacy level; never choose it for them.
+are required: a YouTube video needs a `title` and an answer to `madeForKids`,
+and a Pinterest pin needs a `boardId`. Get the board ids from
+`list_pinterest_boards`. A TikTok post goes out to everyone with comments, duets
+and stitches on unless `privacy` or the `allow*` switches say otherwise; read
+the privacy levels and interaction switches the creator allows from
+`get_tiktok_creator_info`, and use another level only when the user asks for it.
 `get_platform_capabilities` lists the required keys of every network as
 `requiredSettings`.
 
