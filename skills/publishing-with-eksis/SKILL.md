@@ -43,12 +43,14 @@ and say so rather than quietly truncating the user's words.
 ## Per-platform settings
 
 Each target takes a `settings` object for the options only one network has. Some
-are required: a YouTube video needs a `title` and an answer to `madeForKids`,
-and a Pinterest pin needs a `boardId`. Get the board ids from
-`list_pinterest_boards`. A TikTok post goes out to everyone with comments, duets
-and stitches on unless `privacy` or the `allow*` switches say otherwise; read
-the privacy levels and interaction switches the creator allows from
-`get_tiktok_creator_info`, and use another level only when the user asks for it.
+are required: a YouTube video needs a `title`, and a Pinterest pin needs a
+`boardId` from `list_pinterest_boards`. Audience settings left out get the
+composer defaults: TikTok goes to everyone with comments, duets and stitches on,
+YouTube is public, notifies subscribers, and takes `madeForKids` from the
+channel's last video, Threads lets everyone reply, LinkedIn is public. A warning
+with code `settings.default_applied` lists the ones used: tell the user before
+publishing. For another TikTok audience, read the levels the creator allows from
+`get_tiktok_creator_info`.
 `get_platform_capabilities` lists the required keys of every network as
 `requiredSettings`.
 
