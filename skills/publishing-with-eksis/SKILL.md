@@ -25,6 +25,14 @@ For a network the workspace has not connected yet, call
 `get_platform_capabilities`. It answers the same questions without a channel, so
 you can tell the user what connecting would make possible.
 
+`disconnect_channel` removes a channel from the workspace, and only the user's
+explicit request to remove that channel is a reason to call it. A channel that
+needs a reconnect is repaired by `start_channel_connect` without losing
+anything, so never disconnect to fix one. Disconnecting holds the posts
+scheduled to the channel and stops reading its comments and messages; posts
+already published stay on the network, and reconnecting the same account
+releases the held posts. It needs the admin role.
+
 ## Rules worth knowing before you draft
 
 Platforms differ in ways that break a post silently if you ignore them:
@@ -275,6 +283,14 @@ with `channelIds` or `contentTypes`.
 `list_live_posts` lists the recent posts on a channel as the platform shows
 them. When the plan does not include analytics, say so plainly instead of
 working around it.
+
+To share numbers with a client or anyone outside the workspace, create a
+report link with `create_report_link` only when the user asks for one. The link
+opens a read-only Analytics page without an eksis login, for the period and
+channels you choose, and keeps working for 1 to 90 days. Creating one needs Pro
+Eksis or Super Eksis. `list_report_links` shows the links still open, and
+`revoke_report_link` closes one the user no longer wants shared. To read
+numbers yourself, use `get_analytics`, never a report link.
 
 ## Webhooks
 
