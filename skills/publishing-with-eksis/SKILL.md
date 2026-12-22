@@ -31,7 +31,8 @@ needs a reconnect is repaired by `start_channel_connect` without losing
 anything, so never disconnect to fix one. Disconnecting holds the posts
 scheduled to the channel and stops reading its comments and messages; posts
 already published stay on the network, and reconnecting the same account
-releases the held posts. It needs the admin role.
+releases the held posts, except those more than 24 hours late: they are marked
+failed, and `retry_post` publishes them. It needs the admin role.
 
 ## Rules worth knowing before you draft
 
