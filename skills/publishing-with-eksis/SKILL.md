@@ -70,6 +70,17 @@ the user asks. A video with a song is always public, so say that before adding
 one. When the result's `status` is not `connected`, the user has to connect
 TikTok for Business once from the Music row in the eksis composer.
 
+A video can carry its own cover image. Put the image in the library first, then
+set it per network: `settings.coverMediaId` on a Facebook Reel or video (JPEG or
+PNG, up to 10 MB) and on a TikTok video (JPEG, PNG, or WebP, up to 20 MB, at
+least 360 px on each side), `settings.thumbnailMediaId` on YouTube, and
+`settings.coverUrl` with the image address on an Instagram Reel. On TikTok a
+cover image needs TikTok for Business connected and makes the video public, with
+hashtags and mentions as plain text, so say that before adding one. For a frame
+of the video instead, use `coverTimestampMs`, which has neither limit. When the
+call fails with `tiktok.cover_not_connected`, the user has to connect TikTok for
+Business once from the TikTok tab in the eksis composer.
+
 A DEV Community post is an article: the caption is its Markdown body, and it
 needs a `title`. It also takes a `description` (the summary in link previews and
 search results), up to four `tags`, a `series`, a `canonicalUrl`, and
