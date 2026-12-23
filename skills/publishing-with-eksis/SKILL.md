@@ -100,7 +100,9 @@ up). If you cannot tell whether the content counts, ask the user.
 
 On Instagram, `collaborators` invites up to three other accounts to co-author a
 feed post, carousel, or Reel. Pass their usernames without the @. Each person
-accepts the invite in Instagram before the post shows on their profile.
+accepts the invite in Instagram before the post shows on their profile. `altTexts`
+adds alt text to photos in a feed post or carousel: an object of media id and text,
+up to 1000 characters each.
 
 A Threads post holds 500 characters. For longer text, keep the opening in the
 caption and put the rest in `settings.thread`: up to 24 follow-up posts, each
