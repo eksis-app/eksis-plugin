@@ -102,7 +102,12 @@ On Instagram, `collaborators` invites up to three other accounts to co-author a
 feed post, carousel, or Reel. Pass their usernames without the @. Each person
 accepts the invite in Instagram before the post shows on their profile. `altTexts`
 adds alt text to photos in a feed post or carousel: an object of media id and text,
-up to 1000 characters each.
+up to 1000 characters each. `userTags` tags people in a feed photo, a
+carousel photo, or a Reel, up to 20 per post: an object of media id and a list of
+`{ username, x, y }`, with the username without the @. `x` and `y` run from 0 to 1
+from the left and top of the photo; without them the tag sits in the middle, and a
+Reel ignores them. Instagram refuses the post if an account is private or does not
+exist, so tag only usernames the user gave you.
 
 A Threads post holds 500 characters. For longer text, keep the opening in the
 caption and put the rest in `settings.thread`: up to 24 follow-up posts, each
