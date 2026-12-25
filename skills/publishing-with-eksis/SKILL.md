@@ -93,10 +93,15 @@ DEV reads it over the settings, and a draft whose front matter says
 `published: true` is refused.
 
 When the caption or media was made with AI, set the AI label of each platform
-that has one: `isAiGenerated` on Instagram, `madeWithAi` on X, `aiModified` on
-Pinterest, `isAigc` on TikTok, and `containsSyntheticMedia` on YouTube (for
-realistic footage of real people, places, or events that was altered or made
-up). If you cannot tell whether the content counts, ask the user.
+that has one: `isAiGenerated` on Instagram (Stories included) and Facebook,
+`madeWithAi` on X and Threads, `aiModified` on Pinterest, `isAigc` on TikTok, and
+`containsSyntheticMedia` on YouTube (for realistic footage of real people, places,
+or events that was altered or made up). If you cannot tell whether the content
+counts, ask the user. An image with `aiGenerated: true` in the media library was
+made by the eksis AI image generator, and it does not set any label by itself. The
+label cannot be changed from eksis after publishing. On Facebook every type except
+Reels gets it a moment after the post goes live, and `aiLabelError` on the target
+says when that failed.
 
 On Instagram, `collaborators` invites up to three other accounts to co-author a
 feed post, carousel, or Reel. Pass their usernames without the @. Each person
