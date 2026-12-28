@@ -190,7 +190,10 @@ blocked, such as asking the user for a public link to the file and using
 Attach media by the ids from `list_media` or from an import or upload: an id
 eksis does not know is refused, not skipped.
 `get_media` reads one file, including whether it is ready yet. `delete_media`
-removes a file, and is refused while a post that has not gone out still uses it.
+removes a file, and is refused with `media.in_use` while a post that uses it still
+has a channel waiting to publish, even when the post is live on its other
+channels. Try again once every channel has finished. With `force` the file is
+removed 7 days later, even if a channel is still waiting.
 
 ## Snippets and ideas
 
