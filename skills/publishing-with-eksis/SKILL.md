@@ -66,10 +66,20 @@ publishing. For another TikTok audience, read the levels the creator allows from
 A song on a TikTok post comes from `search_tiktok_music`: without a query it
 returns the songs popular now, and with a title or artist it searches the
 popular list first and then all of TikTok. Pass one track unchanged as
-`settings.music`, with `volume`, `originalVolume` (0 to 100), or `startMs` if
-the user asks. A video with a song is always public, so say that before adding
-one. When the result's `status` is not `connected`, the user has to connect
-TikTok for Business once from the Music row in the eksis composer.
+`settings.music`. A video with a song can have any audience the account offers,
+as long as `volume`, `originalVolume`, and `startMs` are left out and there is no
+`coverMediaId`. When the result's `status` is not `connected`, or
+`directPostOnly` is `true`, the list still holds popular songs, but they work on
+videos only and searching all of TikTok is not available. Volume (`volume` and
+`originalVolume`, 0 to 100), a start point (`startMs`), a cover image next to a
+song, and a song on a photo post need TikTok for Business. An owner or admin of
+the workspace connects it once on the TikTok channel page in eksis, or from the
+TikTok tab in the composer. Without it, scheduling or publishing is refused with
+`tiktok.music_needs_business`, while a draft still saves and lists the issue. A video with its own volume, start point, or cover
+image is always public, so say that before adding one. Songs from all of TikTok
+(`source` is `all`) are meant for public videos. A public video with a song on a
+channel that has TikTok for Business goes out through it, and hashtags and
+mentions in the caption then show as plain text.
 
 A video can carry its own cover image. Put the image in the library first, then
 set it per network: `settings.coverMediaId` on an Instagram Reel (JPEG or PNG, up
@@ -82,8 +92,8 @@ the Reel goes out without the cover, so offer to pick another image. On TikTok a
 cover image needs TikTok for Business connected and makes the video public, with
 hashtags and mentions as plain text, so say that before adding one. For a frame
 of the video instead, use `coverTimestampMs`, which has neither limit. When the
-call fails with `tiktok.cover_not_connected`, the user has to connect TikTok for
-Business once from the TikTok tab in the eksis composer.
+call fails with `tiktok.cover_not_connected`, TikTok for Business has to be
+connected first, in the same place.
 
 A DEV Community post is an article: the caption is its Markdown body, and it
 needs a `title`. It also takes a `description` (the summary in link previews and
