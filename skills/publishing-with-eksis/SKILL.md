@@ -72,10 +72,13 @@ one. When the result's `status` is not `connected`, the user has to connect
 TikTok for Business once from the Music row in the eksis composer.
 
 A video can carry its own cover image. Put the image in the library first, then
-set it per network: `settings.coverMediaId` on a Facebook Reel or video (JPEG or
-PNG, up to 10 MB) and on a TikTok video (JPEG, PNG, or WebP, up to 20 MB, at
-least 360 px on each side), `settings.thumbnailMediaId` on YouTube, and
-`settings.coverUrl` with the image address on an Instagram Reel. On TikTok a
+set it per network: `settings.coverMediaId` on an Instagram Reel (JPEG or PNG, up
+to 8 MB), on a Facebook Reel or video (JPEG or PNG, up to 10 MB), and on a TikTok
+video (JPEG, PNG, or WebP, up to 20 MB, at least 360 px on each side), and
+`settings.thumbnailMediaId` on YouTube. An Instagram Reel also takes
+`settings.coverUrl`, the public address of a JPEG outside the library. When the
+answer warns with `instagram.cover_unavailable` or `instagram.cover_unsupported`,
+the Reel goes out without the cover, so offer to pick another image. On TikTok a
 cover image needs TikTok for Business connected and makes the video public, with
 hashtags and mentions as plain text, so say that before adding one. For a frame
 of the video instead, use `coverTimestampMs`, which has neither limit. When the
