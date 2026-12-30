@@ -33,11 +33,10 @@ drafting rather than after a post fails.
 - List the workspace's webhook endpoints. Creating or changing them stays in the
   eksis app and the REST API, never in the assistant.
 
-59 tools in total. 29 only read; 30 create, change, or send, and each of those
-is marked as a write tool. Claude and Cursor ask before they run one, and so
-does Hermes Agent, because the package marks the eksis server untrusted. In Grok
-Bot, add an **Ask first** rule for them under **Settings**, **General**,
-**Auto-review**.
+Every tool that creates, changes, or sends something is marked as a write tool.
+Claude and Cursor ask before they run one, and so does Hermes Agent, because the
+package marks the eksis server untrusted. In Grok Bot, add an **Ask first** rule
+for them under **Settings**, **General**, **Auto-review**.
 
 ## Install
 
