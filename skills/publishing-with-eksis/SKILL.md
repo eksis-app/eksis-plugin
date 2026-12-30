@@ -77,9 +77,21 @@ the workspace connects it once on the TikTok channel page in eksis, or from the
 TikTok tab in the composer. Without it, scheduling or publishing is refused with
 `tiktok.music_needs_business`, while a draft still saves and lists the issue. A video with its own volume, start point, or cover
 image is always public, so say that before adding one. Songs from all of TikTok
-(`source` is `all`) are meant for public videos. A public video with a song on a
-channel that has TikTok for Business goes out through it, and hashtags and
-mentions in the caption then show as plain text.
+(`source` is `all`) are meant for public videos.
+
+TikTok for Business is an optional permission. On a channel that has it, eksis
+sends public posts through it first: photo posts, and videos from 3 seconds to 10
+minutes long and up to 1 GB. There is no setting for the route. TikTok for
+Business takes up to 15 videos and 15 photo posts per account in 24 hours, and
+public posts past that use the normal route when they can. A photo post with a
+song goes through TikTok for Business for any audience. Every other post, and
+every post on a channel without the permission, uses TikTok's normal route.
+
+TikTok's documentation says hashtags and mentions in posts sent through TikTok
+for Business show as plain text in the TikTok app. In eksis test posts they were
+links on TikTok's website, and the phone app has not been checked. When the
+caption relies on people tapping them, tell the user this before publishing, and
+do not promise either result.
 
 A video can carry its own cover image. Put the image in the library first, then
 set it per network: `settings.coverMediaId` on an Instagram Reel (JPEG or PNG, up
@@ -89,10 +101,9 @@ video (JPEG, PNG, or WebP, up to 20 MB, at least 360 px on each side), and
 `settings.coverUrl`, the public address of a JPEG outside the library. When the
 answer warns with `instagram.cover_unavailable` or `instagram.cover_unsupported`,
 the Reel goes out without the cover, so offer to pick another image. On TikTok a
-cover image needs TikTok for Business connected and makes the video public, with
-hashtags and mentions as plain text, so say that before adding one. For a frame
-of the video instead, use `coverTimestampMs`, which has neither limit. When the
-call fails with `tiktok.cover_not_connected`, TikTok for Business has to be
+cover image needs TikTok for Business connected and makes the video public, so
+say that before adding one. For a frame of the video instead, use
+`coverTimestampMs`: any audience, no permission. When the call fails with `tiktok.cover_not_connected`, TikTok for Business has to be
 connected first, in the same place.
 
 A DEV Community post is an article: the caption is its Markdown body, and it
