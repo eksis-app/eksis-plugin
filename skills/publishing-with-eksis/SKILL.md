@@ -33,6 +33,8 @@ scheduled to the channel and stops reading its comments and messages; posts
 already published stay on the network, and reconnecting the same account
 releases the held posts, except those more than 24 hours late: they are marked
 failed, and `retry_post` publishes them. It needs the admin role.
+`disconnect_tiktok_business` removes only the TikTok for Business permission and
+leaves the channel connected. Confirm with the user before calling it.
 
 ## Rules worth knowing before you draft
 
@@ -94,6 +96,16 @@ hashtags and mentions as plain text, so say that before adding one. For a frame
 of the video instead, use `coverTimestampMs`, which has neither limit. When the
 call fails with `tiktok.cover_not_connected`, TikTok for Business has to be
 connected first, in the same place.
+
+TikTok for Business is a second TikTok permission that some posts need; the
+description of `start_tiktok_business_connect` lists which ones today. Offer it
+right after a TikTok channel is connected, when a TikTok post is held with
+`tiktok.app_user_cap`, or when the user asks. It does not raise TikTok's limit
+or fix any other error. Call
+`start_tiktok_business_connect` with the `channelId`, then pass the `url` to the
+owner of the TikTok account, who needs no eksis login. The link lasts 15 minutes.
+After they approve, check `get_tiktok_business_status`. When these tools are not
+available, it is connected on the channel page or in the composer, as above.
 
 A DEV Community post is an article: the caption is its Markdown body, and it
 needs a `title`. It also takes a `description` (the summary in link previews and
