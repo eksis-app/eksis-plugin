@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "eksis": {
+      "serverUrl": "https://api.eksis.io/mcp"
+    }
+  }
+}

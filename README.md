@@ -1,9 +1,9 @@
-# eksis plugin for Claude, Cursor, Grok Bot, and Hermes Agent
+# eksis plugin for Claude, Cursor, Antigravity, Grok Bot, and Hermes Agent
 
 Schedule, approve, and publish posts, answer comments and direct messages, run
 comment and DM automations, and read analytics on Instagram, TikTok, YouTube,
 LinkedIn, X, and more from your [eksis](https://eksis.io) workspace, without
-leaving Claude, Cursor, Grok Bot, or Hermes Agent.
+leaving Claude, Cursor, Antigravity, Grok Bot, or Hermes Agent.
 
 The plugin bundles the eksis remote MCP connector with a skill that teaches
 the assistant how each platform behaves, so it checks a channel's rules before
@@ -35,7 +35,8 @@ drafting rather than after a post fails.
 
 Every tool that creates, changes, or sends something is marked as a write tool.
 Claude and Cursor ask before they run one, and so does Hermes Agent, because the
-package marks the eksis server untrusted. In Grok Bot, add an **Ask first** rule
+package marks the eksis server untrusted. Antigravity asks before any MCP tool
+you have not set a rule for. In Grok Bot, add an **Ask first** rule
 for them under **Settings**, **General**, **Auto-review**.
 
 ## Install
@@ -58,6 +59,19 @@ Without the plugin, Grok Bot can still add the server when you ask in chat:
 ```text
 Add a custom MCP server called eksis at https://api.eksis.io/mcp
 ```
+
+### Antigravity
+
+```bash
+agy plugin install https://github.com/eksis-app/eksis-plugin
+```
+
+`.antigravity-plugin/plugin.json` declares the plugin, `mcp_config.json` adds the
+eksis server, and `skills/` carries the same skill. To sign in from the CLI, run
+`/mcp`, select eksis, and choose **Authenticate**. In the app, open **Plugins**,
+then **Installed**, and choose **Authenticate** next to eksis under **MCP
+Servers**. Setup without the plugin is at
+<https://docs.eksis.io/en/mcp/clients/antigravity>.
 
 ### Hermes Agent
 
